@@ -1,0 +1,22 @@
+meta {
+  name: Preço público
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/pricing
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.priceVersion: isString
+  res.body.activationCents: isNumber
+  res.body.monthlyCents: isNumber
+}
+
+docs {
+  `GET /v1/pricing` (Preço e cotação): a tabela vigente, pública e sem sessão (o CORS é aberto, sem credencial). A versão do preço, a ativação, o mês, o teto, o desconto do Pix, as parcelas e os percentuais da indicação.
+}

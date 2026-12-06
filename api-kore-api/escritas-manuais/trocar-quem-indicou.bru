@@ -1,0 +1,34 @@
+meta {
+  name: Trocar quem indicou o casamento
+  type: http
+  seq: 19
+  tags: [
+    manual
+    local
+  ]
+}
+
+put {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/referrer
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local.",
+    "referrerId": "{{adminReferrerId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `PUT /v1/admin/weddings/{adminWeddingId}/referrer` (Backoffice - cobrança): reatribui o casamento a outro indicador.
+}

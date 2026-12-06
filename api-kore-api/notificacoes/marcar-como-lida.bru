@@ -1,0 +1,23 @@
+meta {
+  name: Marcar como lida
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/me/notifications/{{notificationId}}/read
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `POST /v1/me/notifications/{id}/read` (Central RN06): marca uma notificação como lida. O `notificationId` vem da "Central" (a primeira da lista).
+}

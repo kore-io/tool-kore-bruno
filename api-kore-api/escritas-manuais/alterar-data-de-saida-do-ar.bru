@@ -1,0 +1,33 @@
+meta {
+  name: Alterar a data de saída do ar
+  type: http
+  seq: 1
+  tags: [
+    manual
+    local
+  ]
+}
+
+patch {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/end-date
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "endDate": "{{newEndDate}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `PATCH /v1/weddings/{weddingId}/end-date` (Publicar e pagar; Data de saída do ar): a nova data (AAAA-MM-DD) do casamento publicado, dentro do limite de 12 meses depois do casamento.
+}

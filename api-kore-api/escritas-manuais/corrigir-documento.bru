@@ -1,0 +1,35 @@
+meta {
+  name: Corrigir o CPF ou CNPJ de quem indica
+  type: http
+  seq: 32
+  tags: [
+    manual
+    local
+  ]
+}
+
+put {
+  url: {{baseUrl}}/v1/admin/referrers/{{adminReferrerId}}/document
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "taxIdType": "cpf",
+    "taxId": "{{payoutTaxId}}",
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `PUT /v1/admin/referrers/{adminReferrerId}/document` (Backoffice - cobrança): corrige o documento para receber. Troca dado único.
+}

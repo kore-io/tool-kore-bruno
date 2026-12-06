@@ -1,0 +1,39 @@
+meta {
+  name: Trocar o e-mail de acesso
+  type: http
+  seq: 18
+  tags: [
+    manual
+    local
+  ]
+}
+
+put {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/access-email
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local.",
+    "userId": "{{adminUserId}}",
+    "newEmail": "{{newAccessEmail}}",
+    "checks": {
+      "eventDateAndCity": true,
+      "partnerName": true
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `PUT /v1/admin/weddings/{adminWeddingId}/access-email` (Backoffice - acesso): troca o e-mail de acesso de quem é dono, depois de conferir os dados (data e cidade, nome do parceiro). Troca dado único.
+}

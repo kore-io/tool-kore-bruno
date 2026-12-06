@@ -1,0 +1,23 @@
+meta {
+  name: Comprovante do reembolso
+  type: http
+  seq: 16
+  tags: [
+    manual
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/admin/payments/{{adminPaymentId}}/refund/receipt
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: in 200,404
+}
+
+docs {
+  `GET /v1/admin/payments/{id}/refund/receipt` (Backoffice - cobrança): o endereço assinado do comprovante do reembolso manual. 200 quando o pagamento foi reembolsado fora do gateway com comprovante; 404 nos outros. Para ver o 200, aponte `adminPaymentId` para um pagamento assim.
+}

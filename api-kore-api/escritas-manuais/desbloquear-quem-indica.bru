@@ -1,0 +1,33 @@
+meta {
+  name: Desbloquear quem indica
+  type: http
+  seq: 31
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/referrers/{{adminReferrerId}}/unblock
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/referrers/{adminReferrerId}/unblock` (Backoffice - cobrança): volta quem indica ao normal.
+}

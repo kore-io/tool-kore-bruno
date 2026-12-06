@@ -1,0 +1,33 @@
+meta {
+  name: Apagar um convidado (LGPD)
+  type: http
+  seq: 17
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/guests/{{adminGuestId}}/erase
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "requestChannel": "email"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/weddings/{adminWeddingId}/guests/{adminGuestId}/erase` (Backoffice - acesso): apaga os dados do convidado a pedido (canal: email, whatsapp, phone, couple ou other). Só o Admin.
+}

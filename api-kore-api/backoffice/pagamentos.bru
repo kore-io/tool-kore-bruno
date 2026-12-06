@@ -14,6 +14,12 @@ get {
   auth: none
 }
 
+script:post-response {
+  // O detalhe, o comprovante e as escritas manuais usam o primeiro pagamento da lista.
+  const [first] = res.body.items ?? [];
+  if (first) bru.setVar("adminPaymentId", first.id);
+}
+
 assert {
   res.status: eq 200
   res.body.items: isArray

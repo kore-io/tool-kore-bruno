@@ -1,0 +1,34 @@
+meta {
+  name: Conceder a cortesia
+  type: http
+  seq: 13
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/courtesy
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local.",
+    "months": 1
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/weddings/{adminWeddingId}/courtesy` (Backoffice - cobrança): estende o site por meses (1 ou mais), sem cobrança.
+}

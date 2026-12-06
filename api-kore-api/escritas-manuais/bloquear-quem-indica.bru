@@ -1,0 +1,33 @@
+meta {
+  name: Bloquear quem indica
+  type: http
+  seq: 30
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/referrers/{{adminReferrerId}}/block
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/referrers/{adminReferrerId}/block` (Backoffice - cobrança): bloqueia quem indica; as comissões novas nascem bloqueadas (`referrer_blocked`) e o repasse aberto fica retido.
+}

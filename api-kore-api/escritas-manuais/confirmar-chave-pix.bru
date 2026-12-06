@@ -1,0 +1,33 @@
+meta {
+  name: Confirmar a chave Pix
+  type: http
+  seq: 7
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/me/referrer/pix-keys/confirm
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "token": "{{pixConfirmToken}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/me/referrer/pix-keys/confirm` (Repasse e Dados para receber RN03): o token do link do e-mail (no Mailpit do Local), na sessão de quem pediu.
+}

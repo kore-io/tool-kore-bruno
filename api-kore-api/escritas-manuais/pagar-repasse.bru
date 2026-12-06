@@ -1,0 +1,28 @@
+meta {
+  name: Pagar o repasse
+  type: http
+  seq: 25
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/payouts/{{adminPayoutId}}/pay
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+  Idempotency-Key: {{$guid}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/payouts/{adminPayoutId}/pay` (Backoffice - cobrança): paga o repasse pelo Pix de saída. `Idempotency-Key` obrigatória. Mexe em dinheiro.
+}

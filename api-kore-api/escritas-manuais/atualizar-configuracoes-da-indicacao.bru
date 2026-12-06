@@ -1,0 +1,36 @@
+meta {
+  name: Atualizar as configurações da indicação
+  type: http
+  seq: 37
+  tags: [
+    manual
+    local
+  ]
+}
+
+put {
+  url: {{baseUrl}}/v1/admin/settings/referral
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "defaultRatePercent": 20,
+    "referralDiscountPercent": 10,
+    "commissionHoldDays": 30,
+    "payoutMinCents": 5000
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `PUT /v1/admin/settings/referral` (Backoffice - cobrança): a comissão padrão, o desconto de indicação, os dias de liberação e o mínimo do repasse. Mude com cuidado.
+}
