@@ -1,0 +1,33 @@
+meta {
+  name: Pedir o reembolso (desistir)
+  type: http
+  seq: 4
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/payments/{{paymentId}}/refund-request
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 202
+}
+
+docs {
+  `POST /v1/weddings/{weddingId}/payments/{paymentId}/refund-request` (Pagamentos e arrependimento RN02): o dono pede o reembolso do pagamento dentro de 7 dias. Fica fora da rodada porque mexe em dinheiro.
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Cadastrar ou trocar a chave Pix
+  type: http
+  seq: 6
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/me/referrer/pix-keys
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "keyType": "email",
+    "key": "{{payoutPixKey}}"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  `POST /v1/me/referrer/pix-keys` (Repasse e Dados para receber RN03): a chave espera a confirmação pelo link do e-mail (30 minutos); a troca vale 48 horas depois. Sessão recente. Use uma chave de exemplo (`@exemplo.kore.local`).
+}

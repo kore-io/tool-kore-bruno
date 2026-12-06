@@ -1,0 +1,23 @@
+meta {
+  name: Detalhe de quem indica
+  type: http
+  seq: 17
+  tags: [
+    manual
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/admin/referrers/{{adminReferrerId}}?tab=weddings&page=1
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `GET /v1/admin/referrers/{id}?tab=weddings|commissions|payouts&page=` (Backoffice - cobrança): o cabeçalho e uma aba, lidos uma vez cada. `adminReferrerId` vem da chamada "Cerimonialistas" (a primeira da lista).
+}

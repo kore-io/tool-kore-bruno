@@ -1,0 +1,33 @@
+meta {
+  name: Destravar a troca do e-mail de acesso
+  type: http
+  seq: 16
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/access-email/unlock
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/weddings/{adminWeddingId}/access-email/unlock` (Backoffice - acesso): libera a troca do e-mail de acesso travada por tentativas.
+}

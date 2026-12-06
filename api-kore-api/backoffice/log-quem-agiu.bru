@@ -1,0 +1,23 @@
+meta {
+  name: Log: quem agiu
+  type: http
+  seq: 18
+  tags: [
+    manual
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/admin/logs/actors?q=re
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `GET /v1/admin/logs/actors?q=` (Backoffice - acesso): a busca de quem agiu, para o filtro do Log; só o Admin e o suporte, no máximo 100 caracteres.
+}

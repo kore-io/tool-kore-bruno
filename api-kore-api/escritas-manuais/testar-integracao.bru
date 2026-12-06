@@ -1,0 +1,27 @@
+meta {
+  name: Testar a integração
+  type: http
+  seq: 36
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/integrations/{{integrationName}}/test
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/integrations/{integrationName}/test` (Backoffice - cobrança): testa a conexão de uma integração (o nome vem da lista de Configurações).
+}

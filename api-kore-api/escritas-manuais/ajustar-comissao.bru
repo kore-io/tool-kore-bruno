@@ -1,0 +1,34 @@
+meta {
+  name: Lançar um ajuste na comissão
+  type: http
+  seq: 29
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/referrers/{{adminReferrerId}}/adjustments
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "amountCents": 1500,
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  `POST /v1/admin/referrers/{adminReferrerId}/adjustments` (Backoffice - cobrança): ajuste manual (positivo soma, negativo abate) no próximo repasse; pode abrir o alerta `manual_adjustment`.
+}

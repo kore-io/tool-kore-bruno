@@ -1,0 +1,17 @@
+meta {
+  name: Escritas manuais
+  seq: 42
+}
+
+docs {
+  As escritas da F3 que ficam fora da rodada (decisão 440(3)): as do casal, de quem indica e do webhook, e as do Admin. Mexem em dinheiro, tiram o site do ar ou trocam dado único; a prova delas é o e2e da API.
+
+  Todas com as tags `manual` e `local`: nenhuma roda com `--exclude-tags=manual` nem em homologação ou produção. Para usar, abra o pedido no Bruno e envie, só no Local, com o banco de teste.
+
+  Variáveis que cada pedido espera (defina na aba Vars ou nas variáveis de execução; nenhuma vai ao git):
+  - ids: `weddingId`, `paymentId`, `pixKeyId`, `adminWeddingId`, `adminPaymentId`, `adminPayoutId`, `adminReferrerId`, `adminCommissionId`, `adminAlertId`, `adminGuestId`, `adminUserId`, `adminSupportSessionId`, `integrationName`;
+  - dados: `newEndDate`, `weddingCoupleNames`, `payoutTaxId`, `payoutPixKey`, `pixConfirmToken`, `newAccessEmail`, `refundReceiptKey`;
+  - o segredo do webhook local: `webhookSecret` (o `PAYMENT_WEBHOOK_SECRET` da API).
+
+  Para as do Admin, entre como staff como na pasta Backoffice. Dados de exemplo: `pnpm db:seed` grava pagamentos, comissões, repasses, chaves Pix e alertas de Juliana Prado e de Lucas Andrade.
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Iniciar Ver como o casal
+  type: http
+  seq: 14
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/support-sessions
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+script:post-response {
+if (res.body?.id) bru.setVar("adminSupportSessionId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  `POST /v1/admin/weddings/{adminWeddingId}/support-sessions` (Backoffice - acesso): abre a sessão de suporte (motivo de 10 a 500 caracteres). Guarde o `id` em `adminSupportSessionId` para encerrar.
+}

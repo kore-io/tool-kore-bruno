@@ -1,0 +1,27 @@
+meta {
+  name: Cancelar a troca da chave Pix
+  type: http
+  seq: 8
+  tags: [
+    manual
+    local
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/v1/me/referrer/pix-keys/{{pixKeyId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `DELETE /v1/me/referrer/pix-keys/{pixKeyId}` (Repasse e Dados para receber RN03): cancela a chave que ainda não vale (esperando a confirmação ou a ativação). O repasse retido pela troca volta a solicitado.
+}

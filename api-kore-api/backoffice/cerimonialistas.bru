@@ -14,6 +14,12 @@ get {
   auth: none
 }
 
+script:post-response {
+  // O detalhe de quem indica e as escritas manuais usam o primeiro da lista.
+  const [first] = res.body.items ?? [];
+  if (first) bru.setVar("adminReferrerId", first.id);
+}
+
 assert {
   res.status: eq 200
   res.body.items: isArray

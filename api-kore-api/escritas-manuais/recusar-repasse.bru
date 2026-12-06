@@ -1,0 +1,33 @@
+meta {
+  name: Recusar o repasse
+  type: http
+  seq: 26
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/payouts/{{adminPayoutId}}/reject
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/payouts/{adminPayoutId}/reject` (Backoffice - cobrança): recusa o repasse, com motivo.
+}

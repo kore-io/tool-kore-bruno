@@ -1,0 +1,23 @@
+meta {
+  name: Exportar pagamentos
+  type: http
+  seq: 15
+  tags: [
+    manual
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/admin/payments/export?from=2026-01-01T00:00:00.000Z&to=2027-12-31T23:59:59.999Z
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `GET /v1/admin/payments/export?from&to` (Backoffice - cobrança): o `.xlsx` dos pagamentos aplicados do período, só o Admin. O Bruno guarda o arquivo na resposta; confira o tipo `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
+}

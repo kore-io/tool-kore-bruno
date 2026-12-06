@@ -1,0 +1,39 @@
+meta {
+  name: Webhook do gateway (local)
+  type: http
+  seq: 10
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/webhooks/payments/local
+  body: json
+  auth: none
+}
+
+headers {
+  x-local-gateway-token: {{webhookSecret}}
+}
+
+body:json {
+  {
+    "id": "evt-bruno-{{$timestamp}}",
+    "type": "charge.confirmed",
+    "externalReference": "{{paymentId}}",
+    "gatewayPaymentId": null,
+    "chargedCents": null,
+    "feeCents": null,
+    "netCents": null
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/webhooks/payments/local` (Publicar e pagar RN09): o evento que o gateway manda. No gateway `local`, o segredo vai no cabeçalho `x-local-gateway-token` (o valor de `PAYMENT_WEBHOOK_SECRET` da API). O exemplo manda `charge.confirmed` para o pagamento `paymentId`. Sem Origin nem sessão.
+}

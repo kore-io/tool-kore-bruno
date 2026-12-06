@@ -1,0 +1,33 @@
+meta {
+  name: Desbloquear o casamento
+  type: http
+  seq: 12
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/weddings/{{adminWeddingId}}/unblock
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/weddings/{adminWeddingId}/unblock` (Backoffice - acesso): volta o casamento ao status de antes do bloqueio.
+}

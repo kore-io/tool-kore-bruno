@@ -1,0 +1,27 @@
+meta {
+  name: Tentar o repasse de novo
+  type: http
+  seq: 28
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/payouts/{{adminPayoutId}}/retry
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/payouts/{adminPayoutId}/retry` (Backoffice - cobrança): reenvia o Pix de saída que falhou.
+}

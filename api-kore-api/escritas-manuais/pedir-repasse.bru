@@ -1,0 +1,34 @@
+meta {
+  name: Pedir o repasse
+  type: http
+  seq: 9
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/me/referrer/payouts
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+  Idempotency-Key: {{$guid}}
+}
+
+body:json {
+  {
+    "expectedAmountCents": 6000
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  `POST /v1/me/referrer/payouts` (Repasse e Dados para receber RN04): pede o saldo disponível (mínimo R$ 50, um aberto, 30 dias entre pedidos). `Idempotency-Key` obrigatória; `expectedAmountCents` (6000 no exemplo; troque) é o disponível que a tela mostrou. Mexe em dinheiro.
+}

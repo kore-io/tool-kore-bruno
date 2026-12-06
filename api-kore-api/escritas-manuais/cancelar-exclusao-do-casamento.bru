@@ -1,0 +1,27 @@
+meta {
+  name: Cancelar a exclusão do casamento
+  type: http
+  seq: 3
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/deletion/cancel
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/weddings/{weddingId}/deletion/cancel` (Retenção e expurgo do casamento): o dono desiste da exclusão pedida, enquanto o prazo corre.
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Autorizar o envio do comprovante
+  type: http
+  seq: 23
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/payments/{{adminPaymentId}}/refund/receipt-upload
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "contentType": "application/pdf",
+    "sizeBytes": 102400
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  `POST /v1/admin/payments/{adminPaymentId}/refund/receipt-upload` (Backoffice - cobrança): devolve a URL assinada para o PUT direto ao armazenamento (PDF, JPEG ou PNG).
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Registrar o reembolso manual
+  type: http
+  seq: 22
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/payments/{{adminPaymentId}}/refund/manual
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local.",
+    "receipt": "{{refundReceiptKey}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/payments/{adminPaymentId}/refund/manual` (Backoffice - cobrança): reembolso feito fora do gateway, com a chave do comprovante enviado (veja "Autorizar o envio do comprovante").
+}

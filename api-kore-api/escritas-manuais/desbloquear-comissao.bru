@@ -1,0 +1,33 @@
+meta {
+  name: Desbloquear a comissão
+  type: http
+  seq: 34
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/commissions/{{adminCommissionId}}/unblock
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "reason": "Chamada manual do Bruno, em ambiente local."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/commissions/{adminCommissionId}/unblock` (Backoffice - cobrança): volta a comissão bloqueada pelo Admin.
+}

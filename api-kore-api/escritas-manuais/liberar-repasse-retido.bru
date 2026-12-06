@@ -1,0 +1,27 @@
+meta {
+  name: Liberar o repasse retido
+  type: http
+  seq: 27
+  tags: [
+    manual
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/payouts/{{adminPayoutId}}/release
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  `POST /v1/admin/payouts/{adminPayoutId}/release` (Backoffice - cobrança): libera o repasse retido, quando a causa da retenção acabou.
+}

@@ -10,6 +10,12 @@ get {
   auth: none
 }
 
+script:post-response {
+  // "Marcar como lida" usa a primeira notificação da lista.
+  const [first] = res.body.items ?? [];
+  if (first) bru.setVar("notificationId", first.id);
+}
+
 assert {
   res.status: eq 200
   res.body.items: isArray
