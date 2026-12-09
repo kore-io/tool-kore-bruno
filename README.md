@@ -36,7 +36,7 @@ bru run --env Local --env-var loginEmail=voce+$(date +%s)@kore.local --exclude-t
 bru run --env "Homologação" --env-var loginEmail=… --env-var loginCode=… --exclude-tags=manual,local --delay 700
 ```
 
-A rodada completa faz 189 pedidos, acima do limite geral de 100 por minuto por IP: o
+A rodada completa faz 198 pedidos, acima do limite geral de 100 por minuto por IP: o
 `--delay 700` (milissegundos entre os pedidos) a deixa em cerca de 2 minutos e meio, abaixo do
 limite. Sem o `--delay`, o fim da rodada recebe `429 RATE_LIMITED`. Os convidados criados têm
 e-mail `@exemplo.kore.local` (decisão 181).
