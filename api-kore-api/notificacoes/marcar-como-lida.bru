@@ -2,6 +2,9 @@ meta {
   name: Marcar como lida
   type: http
   seq: 3
+  tags: [
+    local
+  ]
 }
 
 post {
@@ -19,5 +22,5 @@ assert {
 }
 
 docs {
-  `POST /v1/me/notifications/{id}/read` (Central RN06): marca uma notificação como lida. O `notificationId` vem da "Central" (a primeira da lista).
+  `POST /v1/me/notifications/{id}/read` (Central RN06): marca uma notificação como lida. O `notificationId` vem da "Central" (a primeira da lista). Tag `local`: a notificação nasce do RSVP, que só roda no Local (o site publicado).
 }
