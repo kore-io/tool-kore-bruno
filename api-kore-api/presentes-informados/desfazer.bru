@@ -1,0 +1,26 @@
+meta {
+  name: Desfazer
+  type: http
+  seq: 4
+  tags: [
+    local
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}/gift-declarations/{{withdrawnDeclarationId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{siteOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `DELETE /v1/sites/{slug}/gift-declarations/{declarationId}` (RN05): o próprio grupo desfaz, enquanto o presente está na lista.
+}

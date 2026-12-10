@@ -18,13 +18,13 @@ assert {
   res.status: eq 200
   res.body.status: eq draft
   res.body.publishedAt: isNull
-  res.body.sections.length: eq 6
+  res.body.sections.length: eq 7
   res.body.editable.slug: eq true
   res.body.appearance.fontPairKey: isString
 }
 
 tests {
-  test("as 6 seções da F2, na ordem fixa (Seções RN01 e RN02)", () => {
+  test("as 7 seções, na ordem fixa (Seções RN01 e RN02; Lista de presentes RN08)", () => {
     expect(res.body.sections.map((section) => section.type)).to.eql([
       "story",
       "countdown",
@@ -32,6 +32,7 @@ tests {
       "lodging",
       "dress_code",
       "faq",
+      "gifts",
     ]);
   });
 }

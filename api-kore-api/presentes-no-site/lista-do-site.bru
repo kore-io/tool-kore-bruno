@@ -1,0 +1,35 @@
+meta {
+  name: A lista do site
+  type: http
+  seq: 1
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}/gifts
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{siteOrigin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.items.length: eq 3
+  res.body.items[0].id: eq {{fundId}}
+}
+
+tests {
+  test("sem a chave e sem o titular na lista (RN09)", () => {
+    expect(JSON.stringify(res.body)).to.not.contain("pix.ana@");
+    expect(JSON.stringify(res.body)).to.not.contain("Ana Beatriz Moreira");
+  });
+}
+
+docs {
+  `GET /v1/sites/{slug}/gifts`: só os presentes na lista, sem a chave e sem o titular (RN09).
+}

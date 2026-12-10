@@ -1,0 +1,42 @@
+meta {
+  name: Adicionar uma cota
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "kind": "fund",
+    "title": "Lua de mel",
+    "suggestedAmountsCents": [
+      10000,
+      20000,
+      50000
+    ]
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("fundId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+  res.body.kind: eq fund
+  res.body.suggestedAmountsCents.length: eq 3
+  res.body.amountCents: isNull
+}
+
+docs {
+  A cota não tem valor fixo: leva de 1 a 4 valores sugeridos (RN01).
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Exportar os informados
+  type: http
+  seq: 6
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/declared-gifts/export
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.headers["content-type"]: contains spreadsheetml
+  res.headers["cache-control"]: eq no-store
+}
+
+docs {
+  `GET …/declared-gifts/export` (RN09): o `.xlsx` dos ativos, na hora.
+
+  Erros: `409 NOTHING_TO_EXPORT`.
+}

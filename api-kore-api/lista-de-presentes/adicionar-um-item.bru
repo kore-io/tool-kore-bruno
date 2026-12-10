@@ -1,0 +1,40 @@
+meta {
+  name: Adicionar um item
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "kind": "item",
+    "title": "Jogo de panelas",
+    "amountCents": 45000
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("giftId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+  res.body.kind: eq item
+  res.body.amountCents: eq 45000
+  res.body.closedAt: isNull
+}
+
+docs {
+  `POST /v1/weddings/{id}/gifts` (RN01 a RN05): entra no fim da lista. O item tem valor; `imageId` é opcional (uma imagem pronta do casamento).
+
+  Erros: `400`, `404 IMAGE_NOT_FOUND`, `409 GIFT_LIMIT_REACHED` (100 presentes).
+}

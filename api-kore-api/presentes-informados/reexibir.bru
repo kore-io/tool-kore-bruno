@@ -1,0 +1,26 @@
+meta {
+  name: Reexibir
+  type: http
+  seq: 8
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/declared-gifts/{{declarationId}}/unhide
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `POST …/declared-gifts/{declarationId}/unhide` (RN07).
+}

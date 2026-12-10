@@ -1,0 +1,43 @@
+meta {
+  name: Já fiz o Pix
+  type: http
+  seq: 2
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}/gifts/{{giftId}}/declarations
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{siteOrigin}}
+  Idempotency-Key: {{$randomUUID}}
+}
+
+body:json {
+  {
+    "signedByGuestId": "{{carlaId}}",
+    "amountCents": 45000,
+    "message": "Com carinho, da Família Duarte."
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("declarationId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+  res.body.giftId: eq {{giftId}}
+  res.body.signedByGuestId: eq {{carlaId}}
+}
+
+docs {
+  `POST /v1/sites/{slug}/gifts/{giftId}/declarations` (RN01 a RN04), com `Idempotency-Key`: a repetição do mesmo envio devolve o aviso original.
+
+  Erros: `400 IDEMPOTENCY_KEY_REQUIRED`, `401 PARTY_SESSION_INVALID`, `403 PREVIEW_READ_ONLY`, `409 PIX_KEY_UNAVAILABLE`, `422 IDEMPOTENCY_KEY_REUSED`, `429` (10 por grupo por hora).
+}

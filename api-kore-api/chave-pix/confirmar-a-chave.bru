@@ -1,0 +1,35 @@
+meta {
+  name: Confirmar pelo link do e-mail
+  type: http
+  seq: 5
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key/confirm
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "token": "{{weddingPixConfirmToken}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq active
+}
+
+docs {
+  `POST /v1/weddings/{id}/pix-key/confirm` (RN07): o token do e-mail, na sessão de quem pediu. A primeira chave vale na hora; a troca, 48 horas depois.
+
+  Erros: `404` (o link não vale), `410` (venceu).
+}

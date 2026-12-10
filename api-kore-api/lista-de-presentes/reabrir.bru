@@ -1,0 +1,24 @@
+meta {
+  name: Reabrir
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts/{{giftId}}/reopen
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.closedAt: isNull
+}
+
+docs {
+  `POST …/gifts/{giftId}/reopen` (RN05 e RN06): volta à posição que tinha.
+}

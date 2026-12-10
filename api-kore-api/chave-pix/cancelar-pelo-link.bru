@@ -1,0 +1,33 @@
+meta {
+  name: Cancelar pelo link do e-mail (sem login)
+  type: http
+  seq: 9
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/pix-key-cancellations
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "token": "{{weddingPixCancelToken}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.canceled: eq true
+}
+
+docs {
+  `POST /v1/pix-key-cancellations` (RN10): sem sessão. Só o `POST` gasta o token; `404` para o link que não vale, já usado ou sem pedido em andamento; 20 falhas por minuto por IP.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: A chave em vigor
+  type: http
+  seq: 10
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.current.keyType: eq email
+  res.body.pending: isNull
+  res.body.history: isDefined
+}
+
+docs {
+  Depois dos dois cancelamentos, vale a primeira chave, mascarada, sem pendência.
+}

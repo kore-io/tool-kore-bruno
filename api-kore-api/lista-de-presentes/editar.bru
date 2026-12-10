@@ -1,0 +1,31 @@
+meta {
+  name: Editar o presente
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts/{{giftId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "description": "Cinco peças, de inox."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.title: eq Jogo de panelas
+  res.body.description: eq Cinco peças, de inox.
+}
+
+docs {
+  `PATCH /v1/weddings/{id}/gifts/{giftId}` (RN01 e RN02): só o que vem muda.
+}

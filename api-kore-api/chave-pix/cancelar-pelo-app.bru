@@ -1,0 +1,26 @@
+meta {
+  name: Cancelar o pedido pelo app
+  type: http
+  seq: 7
+  tags: [
+    local
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key/{{weddingPixPendingId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `DELETE /v1/weddings/{id}/pix-key/{pixKeyId}` (RN10): cancela o pedido que ainda não vale. Sessão recente.
+}

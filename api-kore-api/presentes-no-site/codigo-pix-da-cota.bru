@@ -1,0 +1,31 @@
+meta {
+  name: Código Pix da cota, com o valor
+  type: http
+  seq: 3
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}/gifts/{{fundId}}/pix-code?amountCents=10000
+  body: none
+  auth: none
+}
+
+params:query {
+  amountCents: 10000
+}
+
+headers {
+  Origin: {{siteOrigin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.amountCents: eq 10000
+}
+
+docs {
+  Na cota, quem presenteia escolhe o valor (`amountCents`, RN06).
+}

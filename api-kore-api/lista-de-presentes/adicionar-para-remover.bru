@@ -1,0 +1,35 @@
+meta {
+  name: Adicionar um presente para remover
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "kind": "item",
+    "title": "Liquidificador",
+    "amountCents": 20000
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("trashGiftId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  Um terceiro presente, só para a remoção e a restauração.
+}

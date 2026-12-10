@@ -1,0 +1,41 @@
+meta {
+  name: QR de teste
+  type: http
+  seq: 2
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key/preview
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "holderName": "Ana Beatriz Moreira",
+    "city": "Cuiabá",
+    "keyType": "email",
+    "key": "pix.ana@exemplo.kore.local"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) bru.setVar("pixCopyPaste", res.body.copyPaste);
+}
+
+assert {
+  res.status: eq 200
+  res.body.qrSvg: contains <svg
+  res.body.copyPaste: contains br.gov.bcb.pix
+}
+
+docs {
+  `POST /v1/weddings/{id}/pix-key/preview` (RN04): o QR dos dados digitados, sem valor, para testar no banco antes de salvar. Nada é gravado. Sessão recente.
+}

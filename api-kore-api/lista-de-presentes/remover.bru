@@ -1,0 +1,23 @@
+meta {
+  name: Remover (vai para a Lixeira)
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts/{{trashGiftId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `DELETE …/gifts/{giftId}` (RN07 e RN10): 30 dias na Lixeira. A colaboradora não remove presente com informado (`409 GIFT_HAS_DECLARATIONS`).
+}

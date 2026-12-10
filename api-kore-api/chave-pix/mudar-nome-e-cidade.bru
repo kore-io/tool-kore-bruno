@@ -1,0 +1,38 @@
+meta {
+  name: Mudar o nome e a cidade
+  type: http
+  seq: 6
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key/holder
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "holderName": "Ana Beatriz Rocha",
+    "city": "Várzea Grande"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("weddingPixPendingId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+  res.body.kind: eq holder
+}
+
+docs {
+  `POST /v1/weddings/{id}/pix-key/holder` (RN08): só o nome e a cidade, com a chave ativa; vale na confirmação pelo e-mail. Sessão recente.
+}

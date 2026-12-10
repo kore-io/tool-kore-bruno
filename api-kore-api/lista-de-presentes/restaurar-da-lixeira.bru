@@ -1,0 +1,32 @@
+meta {
+  name: Restaurar da Lixeira
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/trash/restore
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "type": "gift",
+    "id": "{{trashGiftId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.type: eq gift
+  res.body.id: eq {{trashGiftId}}
+}
+
+docs {
+  `POST /v1/weddings/{id}/trash/restore` com `type: "gift"` (RN10): o presente volta como estava.
+}

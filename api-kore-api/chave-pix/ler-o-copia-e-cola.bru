@@ -1,0 +1,36 @@
+meta {
+  name: Ler o copia e cola
+  type: http
+  seq: 3
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key/read-qr
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "copyPaste": "{{pixCopyPaste}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.keyType: eq email
+  res.body.key: eq pix.ana@exemplo.kore.local
+}
+
+docs {
+  `POST /v1/weddings/{id}/pix-key/read-qr` (RN03): preenche o formulário pelo copia e cola (ou pela imagem do QR, em `multipart`, no campo `file`, até 4 MB). Nada é gravado.
+
+  Erros: `413 FILE_TOO_LARGE`, `422 PIX_QR_UNREADABLE`, `422 PIX_QR_DYNAMIC`, `422 PIX_QR_INVALID`.
+}

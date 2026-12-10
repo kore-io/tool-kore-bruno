@@ -1,0 +1,32 @@
+meta {
+  name: Código Pix do item
+  type: http
+  seq: 2
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}/gifts/{{giftId}}/pix-code
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{siteOrigin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.amountCents: eq 45000
+  res.body.holderName: eq Ana Beatriz Moreira
+  res.body.copyPaste: contains br.gov.bcb.pix
+  res.body.qrSvg: contains <svg
+}
+
+docs {
+  `GET /v1/sites/{slug}/gifts/{giftId}/pix-code` (RN06 a RN09): o copia e cola e o QR, com o valor do item, gerados na hora. 30 por minuto por IP.
+
+  Erros: `404 GIFT_NOT_FOUND`, `409 PIX_KEY_UNAVAILABLE`, `429 RATE_LIMITED`.
+}

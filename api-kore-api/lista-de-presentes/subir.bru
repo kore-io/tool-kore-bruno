@@ -1,0 +1,31 @@
+meta {
+  name: Subir na lista
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts/{{fundId}}/move
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "direction": "up"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.data[0].id: eq {{fundId}}
+  res.body.data[1].id: eq {{giftId}}
+}
+
+docs {
+  `POST …/gifts/{giftId}/move` (RN05): `up` ou `down`; devolve a lista na ordem nova.
+}

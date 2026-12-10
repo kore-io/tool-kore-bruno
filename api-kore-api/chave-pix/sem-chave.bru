@@ -1,0 +1,25 @@
+meta {
+  name: Sem chave ainda
+  type: http
+  seq: 1
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.current: isNull
+  res.body.pending: isNull
+  res.body.restricted: eq false
+}
+
+docs {
+  `GET /v1/weddings/{id}/pix-key` (RN01, RN12 e RN15): a chave em vigor e, às pessoas donas, a pendência, o histórico e a trava, sempre mascaradas. Não grava nada.
+}

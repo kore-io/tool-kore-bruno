@@ -1,0 +1,62 @@
+meta {
+  name: Cadastrar a chave
+  type: http
+  seq: 4
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/pix-key
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "holderName": "Ana Beatriz Moreira",
+    "city": "Cuiabá",
+    "keyType": "email",
+    "key": "pix.ana@exemplo.kore.local"
+  }
+}
+
+script:post-response {
+  // Só no Local: o token vem do link do e-mail, no Mailpit (o banco guarda só o hash).
+  // Fica em variável de execução, nunca em disco.
+  const mailpitUrl = bru.getEnvVar("mailpitUrl");
+  if (mailpitUrl && res.status === 201) {
+    const axios = require("axios");
+    const to = bru.getEnvVar("loginEmail") || bru.getVar("loginEmail");
+    let found = null;
+    for (let attempt = 0; attempt < 20 && !found; attempt += 1) {
+      await bru.sleep(500);
+      const search = await axios.get(`${mailpitUrl}/api/v1/search`, {
+        params: { query: `to:"${to}"`, limit: 10 },
+      });
+      for (const item of search.data.messages ?? []) {
+        const message = await axios.get(`${mailpitUrl}/api/v1/message/${item.ID}`);
+        found = /\/chave-pix\/confirmar#w=[0-9a-f-]+&t=([\w-]+)/.exec(message.data.Text);
+        if (found) break;
+      }
+    }
+    if (found) bru.setVar("weddingPixConfirmToken", found[1]);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.kind: eq first
+  res.body.confirmExpiresAt: isString
+}
+
+docs {
+  `POST /v1/weddings/{id}/pix-key` (RN06 e RN07): a primeira chave fica esperando o link de 30 minutos, que vai ao e-mail de quem pediu. Sessão recente.
+
+  Erros: `403 REAUTH_REQUIRED`, `409 PIX_KEY_CHANGE_PENDING`, `409 PIX_KEY_LOCKED`, `429 RATE_LIMITED`.
+}

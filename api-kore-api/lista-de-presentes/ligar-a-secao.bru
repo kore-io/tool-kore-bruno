@@ -1,0 +1,34 @@
+meta {
+  name: Ligar a seção Presentes
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/site/sections/gifts
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "enabled": true,
+    "title": "Presentes",
+    "content": {}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.type: eq gifts
+  res.body.enabled: eq true
+  res.body.empty: eq false
+}
+
+docs {
+  Lista de presentes RN08: a seção `gifts` não tem conteúdo próprio; ligada e com presente na lista, aparece no site.
+}

@@ -1,0 +1,22 @@
+meta {
+  name: A lista
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/gifts
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.count: eq 3
+  res.body.limit: eq 100
+  res.body.data[0].id: eq {{fundId}}
+}
+
+docs {
+  `GET /v1/weddings/{id}/gifts`: fora da Lixeira, em ordem, com os encerrados; lista curta, sem cursor.
+}

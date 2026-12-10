@@ -36,8 +36,8 @@ bru run --env Local --env-var loginEmail=voce+$(date +%s)@kore.local --exclude-t
 bru run --env "Homologação" --env-var loginEmail=… --env-var loginCode=… --exclude-tags=manual,local --delay 700
 ```
 
-A rodada completa faz 198 pedidos, acima do limite geral de 100 por minuto por IP: o
-`--delay 700` (milissegundos entre os pedidos) a deixa em cerca de 2 minutos e meio, abaixo do
+A rodada completa faz 230 pedidos, acima do limite geral de 100 por minuto por IP: o
+`--delay 700` (milissegundos entre os pedidos) a deixa em cerca de 3 minutos, abaixo do
 limite. Sem o `--delay`, o fim da rodada recebe `429 RATE_LIMITED`. Os convidados criados têm
 e-mail `@exemplo.kore.local` (decisão 181).
 
@@ -50,7 +50,7 @@ indicador de verdade, com `--env-var referralCode=…`) e `local` (o provedor de
 desenvolvimento do Google e o Sair logo antes dele: fora do Local, sem o Google, a sessão
 do código segue até o fim; a métrica do simulador, que só existe com `SIMULATOR_ENABLED`,
 ligada só no Local até o PO liberar; o que depende do site publicado (envios, QR, Confirmar
-presença e músicas), porque a publicação por Cortesia saiu na F3 (decisão 246) e a paga só se
+presença, músicas e os presentes no site) ou de um link do e-mail (a chave Pix do casal), porque a publicação por Cortesia saiu na F3 (decisão 246) e a paga só se
 confirma pela rota dev do gateway local; e o cadastro de cerimonialista, com tudo o que depende do
 perfil dela (Link de indicação, Meus casamentos, Modelos, as Notificações da cerimonialista e
 a assinatura no casamento que ela criou), porque `PLANNER_SIGNUP_ENABLED` também só pode ser
@@ -81,7 +81,11 @@ a lista e o detalhe, convida o casal, cria e exclui outro casamento) → Modelos
 renomear, filtrar e excluir) → Notificações da cerimonialista (a central e o sino com
 `scope=planner`, ler todas e a preferência geral) → Assinatura (o Editor de Fernanda e João
 com a Prado Assessoria, que ela não muda; a dona volta ao perfil de casal e esconde a
-assinatura do seu site) → Conta →
+assinatura do seu site) → **Fase 7, com o site publicado:** Chave Pix do casal (o QR de teste,
+o cadastro confirmado pelo e-mail e os cancelamentos pelo app e pelo link) → Lista de presentes
+(cria, edita, move, encerra, remove, restaura e liga a seção) → Presentes no site (a lista
+pública e o código Pix) → Presentes informados (a Família Duarte informa e desfaz; o casal vê,
+exporta, oculta e reexibe) → Conta →
 Aceite pelo parceiro (entra com o e-mail convidado, aceita, vira dono e sai). O endereço do site e os
 e-mails do parceiro são gerados a cada rodada. Os tokens dos convites e o código do
 parceiro vêm do Mailpit, então essas chamadas têm a tag `local`.
