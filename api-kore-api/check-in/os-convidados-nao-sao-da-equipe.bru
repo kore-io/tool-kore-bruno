@@ -1,0 +1,23 @@
+meta {
+  name: O resto do casamento não é da equipe
+  type: http
+  seq: 18
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/parties
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.error: eq WEDDING_NOT_FOUND
+}
+
+docs {
+  Fora do Dia do evento, o casamento não existe para a equipe (Equipe do evento RN07).
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Abrir o grupo
+  type: http
+  seq: 6
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in/parties/{{nogueiraId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.partyName: eq Família Nogueira
+}
+
+docs {
+  O grupo aberto pela busca ou pelas listas.
+}

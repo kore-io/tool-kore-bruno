@@ -1,0 +1,35 @@
+meta {
+  name: Sentar em lote
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating/assignments
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "guestIds": [
+      "{{otavioId}}",
+      "{{biaId}}"
+    ],
+    "tableId": "{{tableId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.seated.length: eq 2
+  res.body.skipped.length: eq 0
+}
+
+docs {
+  "Sentar na mesa…", até 200 pessoas; quem não pode volta em `skipped` (RN04 e RN05).
+}

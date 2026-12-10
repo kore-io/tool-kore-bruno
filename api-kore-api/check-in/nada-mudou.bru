@@ -1,0 +1,26 @@
+meta {
+  name: Nada mudou (304)
+  type: http
+  seq: 2
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in
+  body: none
+  auth: none
+}
+
+headers {
+  If-None-Match: {{boardEtag}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+docs {
+  Com o `If-None-Match` da leitura anterior, o aparelho recebe `304`.
+}

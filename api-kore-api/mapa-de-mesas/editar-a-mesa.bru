@@ -1,0 +1,32 @@
+meta {
+  name: Editar a mesa
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating-tables/{{tableId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "seats": 10,
+    "version": 1
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.seats: eq 10
+  res.body.version: eq 2
+}
+
+docs {
+  `PATCH …/seating-tables/{tableId}`, com a `version` que a tela leu (RN03).
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Confirmar o código da equipe
+  type: http
+  seq: 7
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/auth/login-challenges/verify
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "email": "{{staffMemberEmail}}",
+    "code": "{{staffLoginCode}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.user.email: eq {{staffMemberEmail}}
+}
+
+docs {
+  A sessão do cookie jar passa a ser a da pessoa da equipe.
+}

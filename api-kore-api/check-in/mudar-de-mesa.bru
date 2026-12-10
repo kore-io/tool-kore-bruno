@@ -1,0 +1,33 @@
+meta {
+  name: Mudar de mesa pela porta
+  type: http
+  seq: 16
+  tags: [
+    local
+  ]
+}
+
+put {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/guests/{{biaId}}/seat
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "tableId": null
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.tableId: isNull
+}
+
+docs {
+  A equipe muda a pessoa de mesa, inclusive para "sem mesa", e não cria nem edita mesa (Mapa de mesas RN01).
+}

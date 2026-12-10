@@ -1,0 +1,34 @@
+meta {
+  name: Criar a mesa dos padrinhos
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating-tables
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "name": "Padrinhos",
+    "seats": 10
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("otherTableId", res.body.id);
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  A segunda mesa, que é removida no fim da pasta.
+}

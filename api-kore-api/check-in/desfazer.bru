@@ -1,0 +1,26 @@
+meta {
+  name: Desfazer a chegada
+  type: http
+  seq: 9
+  tags: [
+    local
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/guests/{{helenaId}}/check-in?via=search
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `DELETE …/check-in?via=` (RN09): vale também quando não havia chegada.
+}

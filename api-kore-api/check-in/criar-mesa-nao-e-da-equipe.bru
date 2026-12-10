@@ -1,0 +1,34 @@
+meta {
+  name: Criar mesa não é da equipe
+  type: http
+  seq: 17
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating-tables
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "name": "Mesa 9",
+    "seats": 8
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body.error: eq ACTION_NOT_ALLOWED
+}
+
+docs {
+  A equipe não cria, não edita nem remove mesa, e não muda as chaves do site (Mapa de mesas RN01).
+}

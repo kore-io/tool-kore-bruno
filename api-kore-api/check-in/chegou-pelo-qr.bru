@@ -1,0 +1,38 @@
+meta {
+  name: Chegou (pelo QR)
+  type: http
+  seq: 7
+  tags: [
+    local
+  ]
+}
+
+put {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/guests/{{helenaId}}/check-in
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "via": "qr"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) bru.setVar("helenaArrivedAt", res.body.checkedInAt);
+}
+
+assert {
+  res.status: eq 200
+  res.body.checkedInAt: isString
+  res.body.checkedInBy.name: eq Carla Souza
+}
+
+docs {
+  `PUT …/guests/{guestId}/check-in` (RN09). `via` (`qr` ou `search`) vai só para o log (RN15). Fora da janela ou com o site em rascunho: `409 CHECK_IN_CLOSED`.
+}

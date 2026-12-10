@@ -1,0 +1,27 @@
+meta {
+  name: O placar mudou
+  type: http
+  seq: 12
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in
+  body: none
+  auth: none
+}
+
+headers {
+  If-None-Match: {{boardEtag}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.confirmedArrived: eq 2
+}
+
+docs {
+  Com chegada nova, o mesmo `If-None-Match` volta `200`.
+}

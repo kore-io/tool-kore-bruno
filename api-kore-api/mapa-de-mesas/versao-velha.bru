@@ -1,0 +1,31 @@
+meta {
+  name: Versão velha
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating-tables/{{tableId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "seats": 12,
+    "version": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error: eq SEATING_TABLE_VERSION_CONFLICT
+}
+
+docs {
+  Outra pessoa editou a mesa antes: `409 SEATING_TABLE_VERSION_CONFLICT`.
+}

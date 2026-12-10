@@ -1,0 +1,33 @@
+meta {
+  name: O grupo abre o link
+  type: http
+  seq: 7
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}/party-session
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{siteOrigin}}
+}
+
+body:json {
+  {
+    "token": "{{nogueiraToken}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.party.name: eq Família Nogueira
+}
+
+docs {
+  O cookie do grupo fica no cookie jar.
+}

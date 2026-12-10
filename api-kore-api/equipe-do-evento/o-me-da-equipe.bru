@@ -1,0 +1,26 @@
+meta {
+  name: O /me de quem é da equipe
+  type: http
+  seq: 9
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/me
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.memberships.length: eq 0
+  res.body.eventStaffAccesses[0].weddingId: eq {{weddingId}}
+  res.body.eventStaffAccesses[0].state: eq open
+  res.body.eventStaffAccesses[0].wedding.timezone: eq America/Cuiaba
+}
+
+docs {
+  `eventStaffAccesses[]` com `upcoming`, `open` ou `suspended` (RN12), sem vínculo com o casamento.
+}

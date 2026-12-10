@@ -1,0 +1,23 @@
+meta {
+  name: Buscar pelo nome
+  type: http
+  seq: 5
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in/search?q=nogueira
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.length: eq 3
+}
+
+docs {
+  `GET …/check-in/search?q=` (RN08): pelo nome da pessoa ou do grupo, sem diferenciar acento, até 20.
+}

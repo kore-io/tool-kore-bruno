@@ -1,0 +1,30 @@
+meta {
+  name: A Lista da portaria
+  type: http
+  seq: 4
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/guests/export?format=door_list
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("o PDF, sem cache", () => {
+    expect(res.headers["content-type"]).to.equal("application/pdf");
+    expect(res.headers["cache-control"]).to.equal("no-store");
+    expect(res.headers["content-disposition"]).to.match(/filename=".+\.pdf"/);
+  });
+}
+
+docs {
+  `format=door_list`, sem `who` nem `columns` (decisão 466): um PDF com a lista por nome e por mesa, com a caixa "Chegou", sem os recusados e sem a lixeira.
+}

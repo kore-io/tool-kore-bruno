@@ -1,0 +1,23 @@
+meta {
+  name: Um sentado vai para a lixeira
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/guests/{{biaId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Quem está sentado e vai para a lixeira aparece em "Precisa de atenção" e não conta nos lugares (RN07).
+}

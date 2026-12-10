@@ -1,0 +1,30 @@
+meta {
+  name: O placar
+  type: http
+  seq: 1
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.status === 200) bru.setVar("boardEtag", res.headers["etag"]);
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq live
+  res.body.slug: isString
+  res.body.window.end: isString
+  res.body.revision: isString
+}
+
+docs {
+  `GET /v1/weddings/{weddingId}/check-in` (RN10): `mode` `live`, `test` ou `read_only` (os dois últimos não gravam, com o `reason`).
+}

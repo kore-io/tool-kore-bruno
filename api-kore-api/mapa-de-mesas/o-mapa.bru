@@ -1,0 +1,23 @@
+meta {
+  name: O mapa
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.tables.length: eq 2
+  res.body.guests: isDefined
+  res.body.attention: isDefined
+  res.body.totals: isDefined
+}
+
+docs {
+  `GET /v1/weddings/{weddingId}/seating`: as mesas em ordem natural do nome, quem pode sentar, "Precisa de atenção", os totais e as chaves do site.
+}

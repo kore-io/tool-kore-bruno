@@ -36,8 +36,8 @@ bru run --env Local --env-var loginEmail=voce+$(date +%s)@kore.local --exclude-t
 bru run --env "Homologação" --env-var loginEmail=… --env-var loginCode=… --exclude-tags=manual,local --delay 700
 ```
 
-A rodada completa faz 230 pedidos, acima do limite geral de 100 por minuto por IP: o
-`--delay 700` (milissegundos entre os pedidos) a deixa em cerca de 3 minutos, abaixo do
+A rodada completa faz 281 pedidos, acima do limite geral de 100 por minuto por IP: o
+`--delay 700` (milissegundos entre os pedidos) a deixa em cerca de 4 minutos, abaixo do
 limite. Sem o `--delay`, o fim da rodada recebe `429 RATE_LIMITED`. Os convidados criados têm
 e-mail `@exemplo.kore.local` (decisão 181).
 
@@ -85,10 +85,16 @@ assinatura do seu site) → **Fase 7, com o site publicado:** Chave Pix do casal
 o cadastro confirmado pelo e-mail e os cancelamentos pelo app e pelo link) → Lista de presentes
 (cria, edita, move, encerra, remove, restaura e liga a seção) → Presentes no site (a lista
 pública e o código Pix) → Presentes informados (a Família Duarte informa e desfaz; o casal vê,
-exporta, oculta e reexibe) → Conta →
+exporta, oculta e reexibe) → Fase 3 (acima) → **Fase 9, o dia do evento:** Mapa de mesas
+(cria o grupo Nogueira e as mesas, senta um a um e em lote, resolve quem voltou da lixeira e
+liga a mesa e o QR no site) → Equipe do evento (põe o casamento para hoje, convida, reenvia e a
+pessoa entra e aceita) → Check-in (com a sessão da equipe: o placar, o QR, a busca, "Chegou" um
+a um e em lote, as listas e o "Mudar de mesa") → Lista da portaria (a dona volta, baixa o PDF e
+o Excel com Mesa e Chegou, tira a pessoa da equipe e o grupo vê a mesa e o QR no site) → Conta →
 Aceite pelo parceiro (entra com o e-mail convidado, aceita, vira dono e sai). O endereço do site e os
 e-mails do parceiro são gerados a cada rodada. Os tokens dos convites e o código do
-parceiro vêm do Mailpit, então essas chamadas têm a tag `local`.
+parceiro e da equipe do evento vêm do Mailpit, então essas chamadas têm a tag `local`. Sem a
+tag `local`, da Fase 9 roda só o Mapa de mesas.
 
 ## Segredos
 

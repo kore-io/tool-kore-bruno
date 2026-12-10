@@ -1,0 +1,24 @@
+meta {
+  name: Quem chegou
+  type: http
+  seq: 13
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in/lists?kind=arrived
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.length: eq 2
+  res.body.nextCursor: isNull
+}
+
+docs {
+  `GET …/check-in/lists?kind=arrived|missing`, de 50 em 50, com `cursor`.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: O site mostra a mesa e o QR
+  type: http
+  seq: 8
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/sites/{{siteSlug}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{siteOrigin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.viewer.kind: eq party
+  res.body.viewer.party.table: isDefined
+  res.body.viewer.party.entryQr.svg: isString
+}
+
+docs {
+  Mesa e QR do grupo no site (RN03 e RN06): o grupo identificado vê a mesa e, na janela, o QR de entrada.
+}

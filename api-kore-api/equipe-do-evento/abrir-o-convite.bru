@@ -1,0 +1,32 @@
+meta {
+  name: Abrir o convite
+  type: http
+  seq: 5
+  tags: [
+    local
+  ]
+}
+
+get {
+  url: {{baseUrl}}/v1/event-staff-invitations/{{staffInviteToken}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("staffTermsVersion", res.body.terms.termsVersion);
+    bru.setVar("staffConfidentialityVersion", res.body.terms.confidentialityVersion);
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.wedding.timezone: eq America/Cuiaba
+  res.body.window.start: isString
+  res.body.sessionEmailMismatch: eq true
+}
+
+docs {
+  `GET /v1/event-staff-invitations/{token}`: o casal, a data, o fuso (decisão 468), quem convidou e os textos a aceitar. Com a sessão da dona, `sessionEmailMismatch`.
+}

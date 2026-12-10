@@ -1,0 +1,36 @@
+meta {
+  name: O lote de novo
+  type: http
+  seq: 11
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in/arrivals
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "guestIds": [
+      "{{helenaId}}"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.marked.length: eq 0
+  res.body.skipped[0].reason: eq already_checked_in
+}
+
+docs {
+  Sem o `via`, o log sai sem a origem (decisão 462(2)); o app manda sempre.
+}

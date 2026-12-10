@@ -1,0 +1,32 @@
+meta {
+  name: Mostrar a mesa e o QR no site
+  type: http
+  seq: 16
+}
+
+patch {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/event-day-settings
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "showTableOnSite": true,
+    "showQrOnSite": true
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.showTableOnSite: eq true
+  res.body.showQrOnSite: eq true
+}
+
+docs {
+  As chaves do mapa e do check-in (RN09); os convidados não são avisados.
+}

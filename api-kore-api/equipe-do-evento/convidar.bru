@@ -1,0 +1,63 @@
+meta {
+  name: Convidar para o dia do evento
+  type: http
+  seq: 2
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/event-staff
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "email": "{{staffMemberEmail}}"
+  }
+}
+
+script:pre-request {
+  bru.setVar("staffMemberEmail", `equipe+${Date.now()}@exemplo.kore.local`);
+  bru.setVar("staffInviteAt", new Date().toISOString());
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("eventStaffId", res.body.id);
+
+  const mailpitUrl = bru.getEnvVar("mailpitUrl");
+  if (mailpitUrl && res.status === 201) {
+    const axios = require("axios");
+    const to = bru.getVar("staffMemberEmail");
+    const since = bru.getVar("staffInviteAt");
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      await bru.sleep(500);
+      const search = await axios.get(`${mailpitUrl}/api/v1/search`, {
+        params: { query: `to:"${to}"`, limit: 1 },
+      });
+      const latest = search.data.messages?.[0];
+      if (latest && latest.Created >= since) {
+        const message = await axios.get(`${mailpitUrl}/api/v1/message/${latest.ID}`);
+        const found = /\/convite-equipe\/([A-Za-z0-9_-]+)/.exec(message.data.Text);
+        if (found) bru.setVar("staffInviteToken", found[1]);
+        break;
+      }
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isString
+  res.body.expiresAt: isString
+}
+
+docs {
+  `POST /v1/weddings/{weddingId}/event-staff` (RN03 e RN04). Erros: `409 EVENT_STAFF_WINDOW_ENDED`, limite de 10 na equipe e 20 convites por dia.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Otávio confirma
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/guests/{{otavioId}}/response
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "version": 2,
+    "status": "confirmed"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  O casal responde pelo convidado (Prazo de resposta RN04): só os confirmados entram no "Marcar todos".
+}

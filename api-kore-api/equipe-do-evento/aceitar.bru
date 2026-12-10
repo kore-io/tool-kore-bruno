@@ -1,0 +1,35 @@
+meta {
+  name: Aceitar o convite da equipe
+  type: http
+  seq: 8
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/event-staff-invitations/{{staffInviteToken}}/accept
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "name": "Carla Souza",
+    "termsVersion": "{{staffTermsVersion}}",
+    "confidentialityVersion": "{{staffConfidentialityVersion}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.weddingId: eq {{weddingId}}
+}
+
+docs {
+  `POST /v1/event-staff-invitations/{token}/accept` (RN04): os Termos e o compromisso de confidencialidade; o nome só quando a conta não tem. Erros: `403 EVENT_STAFF_EMAIL_MISMATCH` (e-mail mascarado), `409 TERMS_VERSION_OUTDATED`, `410 INVITATION_INVALID`.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Nome repetido
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/seating-tables
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "name": "mesa 7",
+    "seats": 4
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error: eq TABLE_NAME_TAKEN
+}
+
+docs {
+  O nome é único no casamento, sem diferenciar maiúscula nem acento (RN03).
+}

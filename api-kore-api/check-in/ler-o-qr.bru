@@ -1,0 +1,35 @@
+meta {
+  name: Ler o QR do grupo
+  type: http
+  seq: 3
+  tags: [
+    local
+  ]
+}
+
+post {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/check-in/lookup
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+body:json {
+  {
+    "token": "{{nogueiraToken}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.partyId: eq {{nogueiraId}}
+  res.body.mode: eq live
+  res.body.guests.length: eq 3
+}
+
+docs {
+  `POST …/check-in/lookup` (RN06): o token do QR vai no corpo e nada é gravado. 60 por minuto, junto com a busca.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Tirar da equipe
+  type: http
+  seq: 6
+  tags: [
+    local
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/v1/weddings/{{weddingId}}/event-staff/{{eventStaffId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: {{appOrigin}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  `DELETE …/event-staff/{id}` (RN09): remove o acesso ou cancela o convite.
+}
